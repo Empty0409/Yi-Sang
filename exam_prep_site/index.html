@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="丙級學科 90+">
+  <title>網頁設計丙級學科 17300｜90 分衝刺準備網</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="回到總覽">
+          <span class="brand-code">17300</span>
+          <div class="brand-text">
+            <span class="brand-title">網頁設計丙級學科</span>
+            <span class="brand-sub" id="topbar-countdown">目標 90 分 · 600 題庫</span>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="desktop-nav" aria-label="主要導覽">
+          <button class="nav-item active" data-tab="dashboard" type="button">總覽</button>
+          <button class="nav-item" data-tab="practice" type="button">刷題</button>
+          <button class="nav-item" data-tab="mock" type="button">模擬考</button>
+          <button class="nav-item" data-tab="mistakes" type="button">錯題本 <span class="nav-badge" id="nav-mistake-badge-desk">0</span></button>
+          <button class="nav-item" data-tab="bank" type="button">題庫速查</button>
+        </nav>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="btn-open-settings" type="button" aria-label="設定與備份" title="設定與資料備份">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-wrap" id="main-wrap">
+      <!-- ==================== 1. 總覽儀表板 ==================== -->
+      <section class="view active" id="view-dashboard" aria-label="準備總覽">
+        <!-- Hero Goal & Countdown -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow">2 月初學科檢定衝刺</div>
+              <div class="countdown-row">
+                <span class="countdown-num" id="dash-days-left">--</span>
+                <span class="countdown-unit">天後應考</span>
+              </div>
+              <div class="hero-meta" id="dash-exam-date-label">目標日期：2027-02-01</div>
+            </div>
+            <div class="score-ring-box">
+              <div class="score-ring-label">預估戰力</div>
+              <div class="score-ring-val" id="dash-est-score">--<small>分</small></div>
+              <div class="score-ring-sub" id="dash-goal-gap">目標 90 分（72/80題）</div>
+            </div>
+          </div>
+
+          <div class="goal-track-wrap">
+            <div class="goal-track-labels">
+              <span>0</span>
+              <span class="mark-pass">60 及格 (48題)</span>
+              <span class="mark-target">90 目標 (72題)</span>
+              <span>100</span>
+            </div>
+            <div class="goal-track">
+              <div class="goal-fill" id="dash-goal-fill" style="width: 0%"></div>
+              <div class="goal-marker pass" style="left: 60%"></div>
+              <div class="goal-marker target" style="left: 90%"></div>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="dash-kpis"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-head">
+          <h2>一鍵開始</h2>
+          <span class="muted" id="dash-daily-pace">計算每日建議題數...</span>
+        </div>
+        <div class="quick-grid">
+          <button class="action-card primary" id="qa-official-mock" type="button">
+            <div class="ac-top">
+              <span class="ac-tag">官方規格</span>
+              <span class="ac-arrow">→</span>
+            </div>
+            <div class="ac-title">80 題正式模擬考</div>
+            <div class="ac-desc">100 分鐘 · 每題 1.25 分 · 滿分 100</div>
+          </button>
+
+          <button class="action-card" id="qa-smart-sprint" type="button">
+            <div class="ac-top">
+              <span class="ac-tag">智慧優先</span>
+              <span class="ac-arrow">→</span>
+            </div>
+            <div class="ac-title">每日弱點衝刺 20 題</div>
+            <div class="ac-desc">優先抽取錯題與尚未練習的題目</div>
+          </button>
+
+          <button class="action-card" id="qa-mistakes" type="button">
+            <div class="ac-top">
+              <span class="ac-tag" id="qa-mistake-count">0 題</span>
+              <span class="ac-arrow">→</span>
+            </div>
+            <div class="ac-title">錯題本集中複習</div>
+            <div class="ac-desc">針對常錯項目消滅失分點</div>
+          </button>
+
+          <button class="action-card" id="qa-memorize" type="button">
+            <div class="ac-top">
+              <span class="ac-tag">通勤適用</span>
+              <span class="ac-arrow">→</span>
+            </div>
+            <div class="ac-title">極速背題模式</div>
+            <div class="ac-desc">直接顯示正解與考點提示，單手滑動瀏覽</div>
+          </button>
+        </div>
+
+        <!-- 4 Work Items -->
+        <div class="section-head">
+          <h2>四大工作項目熟練度</h2>
+          <span class="muted">點擊項目直接專攻練習</span>
+        </div>
+        <div class="cat-list" id="dash-cat-list"></div>
+
+        <!-- Recent Mock History -->
+        <div class="section-head">
+          <h2>模擬考成績曲線</h2>
+          <span class="muted" id="dash-mock-summary">尚無紀錄</span>
+        </div>
+        <div class="card" id="dash-mock-history"></div>
+
+        <!-- Exam Rules Summary -->
+        <div class="card rules-card">
+          <div class="rules-title">正式測驗規則備忘</div>
+          <ul class="rules-list">
+            <li><span>題型與題數</span><strong>單選題 80 題（皆單選）</strong></li>
+            <li><span>計分方式</span><strong>每題 1.25 分，滿分 100 分，答錯不倒扣</strong></li>
+            <li><span>及格標準</span><strong>60 分（至少答對 48 題）</strong></li>
+            <li><span>90 分目標</span><strong>至少答對 72 題（容錯空間最多 8 題）</strong></li>
+            <li><span>測驗時間</span><strong>100 分鐘（平均每題 75 秒）</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 刷題練習 ==================== -->
+      <section class="view" id="view-practice" aria-label="刷題練習">
+        <!-- Setup Panel -->
+        <div id="practice-setup">
+          <div class="section-head">
+            <h2>自訂刷題練習</h2>
+            <span class="muted" id="practice-pool-count">符合條件：600 題</span>
+          </div>
+
+          <div class="card filter-card">
+            <div class="filter-group">
+              <label class="filter-label">工作項目</label>
+              <div class="chip-row" id="pf-cat">
+                <button class="chip active" data-val="all" type="button">全部 (600)</button>
+                <button class="chip" data-val="1" type="button">01 作業準備 (238)</button>
+                <button class="chip" data-val="2" type="button">02 應用軟體 (228)</button>
+                <button class="chip" data-val="3" type="button">03 系統軟體 (69)</button>
+                <button class="chip" data-val="4" type="button">04 資訊安全 (65)</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">題目狀態</label>
+              <div class="chip-row" id="pf-status">
+                <button class="chip active" data-val="all" type="button">全部題目</button>
+                <button class="chip" data-val="unseen" type="button">只練未做</button>
+                <button class="chip" data-val="wrong" type="button">錯題本</button>
+                <button class="chip" data-val="bookmark" type="button">已收藏</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">練習模式與順序</label>
+              <div class="chip-row" id="pf-mode">
+                <button class="chip active" data-val="quiz" type="button">測驗模式（作答後對答案）</button>
+                <button class="chip" data-val="memorize" type="button">背題模式（直接看正解）</button>
+              </div>
+              <div class="chip-row mt-8" id="pf-order">
+                <button class="chip active" data-val="seq" type="button">依序練習</button>
+                <button class="chip" data-val="rand" type="button">隨機打亂</button>
+                <button class="chip" data-val="smart" type="button">弱點優先</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">本次題數</label>
+              <div class="chip-row" id="pf-limit">
+                <button class="chip" data-val="10" type="button">10 題</button>
+                <button class="chip active" data-val="20" type="button">20 題</button>
+                <button class="chip" data-val="40" type="button">40 題</button>
+                <button class="chip" data-val="80" type="button">80 題</button>
+                <button class="chip" data-val="0" type="button">全部符合</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="pf-search">關鍵字篩選（選填）</label>
+              <input class="input-field" id="pf-search" type="search" placeholder="例如：IPv4、HTML5、CSS、防火牆、port..." autocomplete="off">
+            </div>
+
+            <div class="setup-actions">
+              <button class="btn-primary full" id="btn-start-practice" type="button">開始練習</button>
+              <button class="btn-ghost full" id="btn-resume-practice" type="button" style="display:none;">繼續上次未完成的進度</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Practice Runner -->
+        <div id="practice-runner" style="display:none;">
+          <div class="runner-bar">
+            <button class="btn-mini" id="btn-practice-exit" type="button">← 結束</button>
+            <div class="runner-progress-text" id="pr-progress-text">1 / 20</div>
+            <div class="runner-right-tools">
+              <button class="btn-mini" id="btn-pr-toggle-mode" type="button" title="切換測驗/背題">背題</button>
+              <button class="btn-mini" id="btn-pr-grid" type="button">題號</button>
+            </div>
+          </div>
+          <div class="progress-line"><div class="progress-line-fill" id="pr-progress-fill"></div></div>
+
+          <article class="q-card" id="pr-q-card">
+            <div class="q-meta">
+              <span class="q-tag" id="pr-q-id">W01-001</span>
+              <span class="q-cat" id="pr-q-cat">作業準備</span>
+              <span class="q-wrong-pill" id="pr-q-wrong-pill" style="display:none;"></span>
+            </div>
+            <h3 class="q-stem" id="pr-q-stem"></h3>
+            <pre class="q-code" id="pr-q-code" style="display:none;"></pre>
+
+            <div class="options-list" id="pr-options"></div>
+
+            <div class="hint-box" id="pr-hint-box" style="display:none;">
+              <div class="hint-head">
+                <span id="pr-result-label">正解提示</span>
+                <span class="hint-ans" id="pr-ans-badge"></span>
+              </div>
+              <p class="hint-text" id="pr-hint-text"></p>
+            </div>
+          </article>
+
+          <!-- Sticky Thumb-Zone Bar -->
+          <div class="thumb-bar" id="pr-thumb-bar">
+            <button class="thumb-btn" id="pr-prev" type="button">‹ 上題</button>
+            <button class="thumb-btn icon-only" id="pr-bookmark" type="button" aria-label="收藏題目">☆</button>
+            <button class="thumb-btn primary" id="pr-next" type="button">下題 ›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 正式模擬考 ==================== -->
+      <section class="view" id="view-mock" aria-label="正式模擬考">
+        <!-- Mock Lobby -->
+        <div id="mock-lobby">
+          <div class="card mock-hero">
+            <div class="eyebrow">OFFICIAL SIMULATION</div>
+            <h2>網頁設計丙級學科模擬測驗</h2>
+            <p class="muted">完全比照正式檢定計分：每題 1.25 分、滿分 100 分、答錯不倒扣。60 分（48 題）及格，目標 90 分（72 題）。</p>
+
+            <div class="mock-specs">
+              <div class="spec-item"><span>題數</span><strong>80 題</strong></div>
+              <div class="spec-item"><span>時間</span><strong>100 分鐘</strong></div>
+              <div class="spec-item"><span>目標</span><strong>90 分 (72題)</strong></div>
+            </div>
+
+            <div class="filter-group mt-16">
+              <label class="filter-label">抽題策略</label>
+              <div class="chip-row" id="mock-strategy">
+                <button class="chip active" data-val="official" type="button">依題庫比例 (32/30/9/9)</button>
+                <button class="chip" data-val="random" type="button">全 600 題純隨機</button>
+                <button class="chip" data-val="weak" type="button">90 分弱點強化抽題</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">測驗規格</label>
+              <div class="chip-row" id="mock-preset">
+                <button class="chip active" data-val="80" type="button">正式 80 題 / 100 分鐘</button>
+                <button class="chip" data-val="20" type="button">通勤快篩 20 題 / 25 分鐘</button>
+              </div>
+            </div>
+
+            <div class="setup-actions mt-16">
+              <button class="btn-primary full" id="btn-start-mock" type="button">開始計時模擬考</button>
+              <button class="btn-ghost full" id="btn-resume-mock" type="button" style="display:none;">恢復進行中的模擬考</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Mock Exam -->
+        <div id="mock-runner" style="display:none;">
+          <div class="exam-topbar">
+            <button class="btn-mini" id="btn-mock-pause" type="button">暫停</button>
+            <div class="exam-timer" id="mock-timer">100:00</div>
+            <div class="exam-topbar-right">
+              <button class="btn-mini" id="btn-mock-grid" type="button">題卡 <span id="mock-answered-count">0/80</span></button>
+              <button class="btn-mini danger" id="btn-mock-submit" type="button">交卷</button>
+            </div>
+          </div>
+          <div class="progress-line"><div class="progress-line-fill" id="mock-progress-fill"></div></div>
+
+          <article class="q-card" id="mock-q-card">
+            <div class="q-meta">
+              <span class="q-tag" id="mock-q-no">第 1 / 80 題</span>
+              <span class="q-cat" id="mock-q-cat"></span>
+              <span class="q-orig-id" id="mock-q-orig"></span>
+            </div>
+            <h3 class="q-stem" id="mock-q-stem"></h3>
+            <pre class="q-code" id="mock-q-code" style="display:none;"></pre>
+            <div class="options-list" id="mock-options"></div>
+          </article>
+
+          <div class="thumb-bar">
+            <button class="thumb-btn" id="mock-prev" type="button">‹ 上題</button>
+            <button class="thumb-btn icon-only" id="mock-flag" type="button" aria-label="標記待檢查">⚑</button>
+            <button class="thumb-btn primary" id="mock-next" type="button">下題 ›</button>
+          </div>
+        </div>
+
+        <!-- Mock Result Report -->
+        <div id="mock-result" style="display:none;"></div>
+      </section>
+
+      <!-- ==================== 4. 錯題本與收藏 ==================== -->
+      <section class="view" id="view-mistakes" aria-label="錯題本與收藏">
+        <div class="seg-tabs" id="mistake-subtabs">
+          <button class="seg-btn active" data-sub="wrong" type="button">錯題本 (<span id="mt-wrong-count">0</span>)</button>
+          <button class="seg-btn" data-sub="bookmark" type="button">收藏題 (<span id="mt-bm-count">0</span>)</button>
+        </div>
+
+        <div class="mistake-toolbar">
+          <select class="select-field" id="mt-cat-filter" aria-label="篩選工作項目">
+            <option value="all">全部工作項目</option>
+            <option value="1">01 作業準備</option>
+            <option value="2">02 應用軟體</option>
+            <option value="3">03 系統軟體</option>
+            <option value="4">04 資訊安全</option>
+          </select>
+          <button class="btn-primary" id="btn-drill-mistakes" type="button">重練這批題目</button>
+        </div>
+
+        <div class="mistake-list" id="mistake-list"></div>
+      </section>
+
+      <!-- ==================== 5. 題庫速查與考前重點 ==================== -->
+      <section class="view" id="view-bank" aria-label="題庫速查與考前重點">
+        <div class="seg-tabs" id="bank-subtabs">
+          <button class="seg-btn active" data-sub="search" type="button">600 題完整速查</button>
+          <button class="seg-btn" data-sub="cheatsheet" type="button">90 分必背速記卡</button>
+        </div>
+
+        <div id="bank-search-pane">
+          <div class="bank-controls">
+            <input class="input-field" id="bank-keyword" type="search" placeholder="搜尋題目、選項或題號（如 W02-158、DNS、127.0.0.1）..." autocomplete="off">
+            <div class="bank-filter-row">
+              <select class="select-field" id="bank-cat-filter" aria-label="工作項目">
+                <option value="all">全部 (600)</option>
+                <option value="1">01 作業準備 (238)</option>
+                <option value="2">02 應用軟體 (228)</option>
+                <option value="3">03 系統軟體 (69)</option>
+                <option value="4">04 資訊安全 (65)</option>
+              </select>
+              <button class="btn-ghost" id="btn-toggle-bank-ans" type="button">隱藏答案</button>
+            </div>
+          </div>
+          <div class="muted bank-count-bar" id="bank-count-bar">顯示 600 題</div>
+          <div class="bank-list" id="bank-list"></div>
+          <button class="btn-ghost full mt-12" id="btn-bank-load-more" type="button" style="display:none;">載入更多題目</button>
+        </div>
+
+        <div id="bank-cheatsheet-pane" style="display:none;"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="手機版底部導覽">
+      <button class="bnav-btn active" data-tab="dashboard" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>總覽</span>
+      </button>
+      <button class="bnav-btn" data-tab="practice" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>刷題</span>
+      </button>
+      <button class="bnav-btn" data-tab="mock" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+        <span>模考</span>
+      </button>
+      <button class="bnav-btn" data-tab="mistakes" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        <span>錯題</span>
+        <span class="bnav-dot" id="bnav-mistake-dot" style="display:none;"></span>
+      </button>
+      <button class="bnav-btn" data-tab="bank" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span>題庫</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-Up Sheet / Modal -->
+  <div class="sheet-backdrop" id="sheet-backdrop" style="display:none;">
+    <div class="sheet-panel" id="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="sheet-title">視窗</h3>
+        <button class="icon-btn" id="sheet-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/questions_data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
